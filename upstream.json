@@ -419,10 +419,12 @@
       "wid": "3789197845",
       "mod_id": "RandomAirdropsHF",
       "name": "Random Airdrops HF",
-      "used_by": "空投標記：包住 RandomAirdrops.FlyOver 記下空投座標，並讀全域 SpawnedAirdrops（MinidoracatMiniMapCompat.lua wrapFlyOver／addAirdrops）",
+      "used_by": "空投標記：包住 RandomAirdrops.FlyOver 記下空投座標；單機讀全域 SpawnedAirdrops，多人照 AirdropRemovalTimer 算到期（MinidoracatMiniMapCompat.lua recordAirdrop／addAirdrops）",
       "watch_files": [
         "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua",
-        "mods/Random Airdrops HF/42/media/lua/client/airdrop_client.lua"
+        "mods/Random Airdrops HF/42/media/lua/client/airdrop_client.lua",
+        "mods/Random Airdrops HF/42/media/lua/server/airdrop_radio.lua",
+        "mods/Random Airdrops HF/42/media/sandbox-options.txt"
       ],
       "contracts": [
         {
@@ -445,7 +447,7 @@
           "files": [
             "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua"
           ],
-          "why": "伺服器呼叫 FlyOver 時傳入的座標表；本包讀 spawnArea.x／y"
+          "why": "單機：SpawnAirdrop 直接呼叫 FlyOver 時傳入的座標表；本包讀 spawnArea.x／y"
         },
         {
           "text": "SpawnedAirdrops = ",
@@ -453,7 +455,7 @@
             "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua",
             "mods/Random Airdrops HF/media/lua/server/airdrop_server.lua"
           ],
-          "why": "全域空投清單；本包靠它判斷空投還在不在"
+          "why": "全域空投清單；單機靠它判斷空投還在不在（多人客戶端的這張表沒人填，本包不讀）"
         },
         {
           "text": "index = spawnIndex",
@@ -461,12 +463,71 @@
             "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua",
             "mods/Random Airdrops HF/media/lua/server/airdrop_server.lua"
           ],
-          "why": "SpawnedAirdrops 每筆的 index 欄位；本包用它對應座標"
+          "why": "SpawnedAirdrops 每筆的 index 欄位；單機用它對應座標"
+        },
+        {
+          "text": "RandomAirdrops.FlyOver(args)",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/client/airdrop_client.lua"
+          ],
+          "why": "多人：客戶端收到伺服器的 FlyOver 指令後經表欄位呼叫 FlyOver，本包包住的函式才攔得到"
+        },
+        {
+          "text": "sendServerCommand(\"RandomAirdropsHF\", \"FlyOver\", { x = spawnArea.x, y = spawnArea.y",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua"
+          ],
+          "why": "多人：伺服器廣播的座標欄位 x／y"
+        },
+        {
+          "text": "ticksToDespawn = SandboxVars.AirdropMain.AirdropRemovalTimer",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua",
+            "mods/Random Airdrops HF/media/lua/server/airdrop_server.lua"
+          ],
+          "why": "移除計時的初值；多人時本包讀同一個沙盒值算到期"
+        },
+        {
+          "text": "if localSpawnedAirdrops[i].ticksToDespawn <= 0 then",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua",
+            "mods/Random Airdrops HF/media/lua/server/airdrop_server.lua"
+          ],
+          "why": "每小時先看 <= 0 才移除、否則減 1；本包「投下後第 timer + 1 個整點」照這個順序"
+        },
+        {
+          "text": "SpawnedAirdrops[j].ticksToDespawn = SpawnedAirdrops[j].ticksToDespawn - 1",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua"
+          ],
+          "why": "沒到期時每小時減 1；改成別的步長，到期公式要重算"
+        },
+        {
+          "text": "function airdropRadio.OnEveryHour",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_radio.lua"
+          ],
+          "why": "移除只在每小時電台事件裡跑；改成別的頻率，到期公式要重算"
+        },
+        {
+          "text": "if not SandboxVars.AirdropMain.AirdropDisableDespawn then",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_radio.lua",
+            "mods/Random Airdrops HF/media/lua/server/airdrop_server.lua"
+          ],
+          "why": "關閉移除的沙盒選項；多人時本包現讀它，為真就一直畫"
+        },
+        {
+          "text": "Events.EveryTenMinutes.Add(SpawnAirdropDelay)",
+          "files": [
+            "mods/Random Airdrops HF/42/media/lua/server/airdrop_server.lua"
+          ],
+          "why": "投下只發生在每 10 分鐘事件；本包 +0.05 小時的整點容差靠這點"
         }
       ],
-      "recheck": "SpawnAirdrop 是否仍先把 { index = spawnIndex } 放進全域 SpawnedAirdrops、再呼叫 RandomAirdrops.FlyOver(spawnArea)（本包包住 FlyOver 時取 SpawnedAirdrops 最後一筆的 index）；空投被拿走或過期時是否仍從 SpawnedAirdrops 移除；作者若改成支援多人（伺服器送封包給客戶端），本包要改成聽封包。",
-      "acked_time_updated": 1787749575,
-      "acked_title": "Random Airdrops HF"
+      "recheck": "單機：SpawnAirdrop 是否仍先把 { index = spawnIndex } 放進全域 SpawnedAirdrops、再呼叫 RandomAirdrops.FlyOver(spawnArea)，移除時是否仍從 SpawnedAirdrops 拿掉。多人：伺服器是否仍廣播 FlyOver 指令（x／y）、客戶端 handler 是否仍經 RandomAirdrops.FlyOver 呼叫；移除是否仍是每小時、ticksToDespawn <= 0 才移除否則減 1、初值 AirdropRemovalTimer、AirdropDisableDespawn 為真就不移除；投下是否仍只在 EveryTenMinutes。作者若開始把移除通知或空投清單送給客戶端（新的 sendServerCommand），本包改讀那份、拿掉到期估算。",
+      "acked_time_updated": 1795980481,
+      "acked_title": "Random Airdrops HF [B42.20+] [SP/MP]"
     }
   ]
 }

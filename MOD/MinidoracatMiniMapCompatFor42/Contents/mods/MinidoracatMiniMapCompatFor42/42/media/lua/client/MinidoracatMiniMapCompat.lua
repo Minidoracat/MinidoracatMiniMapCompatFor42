@@ -187,13 +187,28 @@ local function addOutposts(out, player)
     end
 end
 
--- Random Airdrops HF 的座標只在伺服器端 local 表；SpawnAirdrop 先把 { index = spawnIndex } 塞進全域 SpawnedAirdrops，
--- 再呼叫 RandomAirdrops.FlyOver(spawnArea)。包住 FlyOver 記下「index → 座標」，SpawnedAirdrops 還有那筆就畫。
--- 它的伺服器直接呼叫客戶端函式，只有單機能動（作者也寫不支援多人）；多人時這裡永遠沒有資料
-local drops = {}
+-- Random Airdrops HF 的座標只在伺服器端 local 表，包住 RandomAirdrops.FlyOver 才拿得到：
+-- 單機：SpawnAirdrop 先把 { index = spawnIndex } 塞進全域 SpawnedAirdrops 再呼叫 FlyOver(spawnArea)；記「index → 座標」，
+-- SpawnedAirdrops 還有那筆就畫。
+-- 多人（1.2.0 起）：伺服器廣播 FlyOver 指令，客戶端的 handler 呼叫 FlyOver({ x, y, z })。伺服器移除空投時不通知客戶端，
+-- 客戶端的 SpawnedAirdrops 是沒人維護的空表，所以照它的移除規則算到期：每個整點先看 ticksToDespawn <= 0 才移除、否則減 1，
+-- 也就是投下後第 AirdropRemovalTimer + 1 個整點。連線前投下的空投沒有標記；到期時落點那一帶還載入著（附近有玩家），伺服器會延到之後的整點才移除
+local drops = {} -- 單機 [index] = { x, y }；多人 ["x,y"] = { x, y, 到期的 getWorldAgeHours }
 
 local function recordAirdrop(spawnArea)
     if type(spawnArea) ~= "table" or type(spawnArea.x) ~= "number" or type(spawnArea.y) ~= "number" then return end
+    if isClient() then
+        local sv = SandboxVars.AirdropMain
+        local timer = type(sv) == "table" and sv.AirdropRemovalTimer
+        if type(timer) ~= "number" then
+            logOnce("airdropTimer", "Random Airdrops HF: AirdropRemovalTimer not found, multiplayer airdrop markers are off")
+            return
+        end
+        -- 它只在 EveryTenMinutes 投下：+0.05 小時讓整點投下、本機時鐘慢幾秒時仍算進新的那個小時；必須小於 1/6，x:50 投下才不會算進下一小時
+        drops[spawnArea.x .. "," .. spawnArea.y] = { spawnArea.x, spawnArea.y,
+            math.floor(getGameTime():getWorldAgeHours() + 0.05) + timer + 1 }
+        return
+    end
     local spawned = SpawnedAirdrops
     local last = type(spawned) == "table" and spawned[#spawned]
     local index = type(last) == "table" and last.index
@@ -214,19 +229,30 @@ local function wrapFlyOver()
     end
 end
 
+local function pushAirdrop(mini, world, key, d)
+    local m = newMarker("ra:" .. tostring(key), d[1], d[2], OWN_UI .. "airdrop.png", "airdrop",
+        getText("UI_MinidoracatMiniMapCompat_Airdrop"))
+    mini[#mini + 1] = m
+    world[#world + 1] = m
+end
+
 local function addAirdrops(mini, world)
+    if isClient() then
+        -- 伺服器每小時現讀 AirdropDisableDespawn，這裡也現讀；過期就刪，時間倒退也不會復活
+        local sv = SandboxVars.AirdropMain
+        local keep = type(sv) == "table" and sv.AirdropDisableDespawn == true
+        local now = getGameTime():getWorldAgeHours()
+        for key, d in pairs(drops) do
+            if keep or now < d[3] then pushAirdrop(mini, world, key, d) else drops[key] = nil end
+        end
+        return
+    end
     local spawned = SpawnedAirdrops
     if type(spawned) ~= "table" then return end
-    local label
     for i = 1, #spawned do
         local e = spawned[i]
         local d = type(e) == "table" and e.index ~= nil and drops[e.index]
-        if d then
-            label = label or getText("UI_MinidoracatMiniMapCompat_Airdrop")
-            local m = newMarker("ra:" .. tostring(e.index), d[1], d[2], OWN_UI .. "airdrop.png", "airdrop", label)
-            mini[#mini + 1] = m
-            world[#world + 1] = m
-        end
+        if d then pushAirdrop(mini, world, e.index, d) end
     end
 end
 

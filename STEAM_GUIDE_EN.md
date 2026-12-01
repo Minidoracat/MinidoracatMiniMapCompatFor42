@@ -16,7 +16,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [/olist]
 [list]
 [*] [b]Game version[/b]: follows the main mod (currently Build 42.21.0 or later).
-[*] [b]Modes[/b]: works in both singleplayer and multiplayer (Random Airdrops HF itself is singleplayer only).
+[*] [b]Modes[/b]: works in both singleplayer and multiplayer (Random Airdrops HF needs 1.2.0 or later for multiplayer).
 [/list]
 === 🧰 Currently supported
 [table]
@@ -26,7 +26,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204][B42] Bandits NPC[/url][/td][td]Bandits2[/td][td]Colors its NPCs among the zombie dots[/td][td]Sky blue by default[/td][/tr]
 [tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3803984183]Project A-Life [ALIFE NPCS][/url][/td][td]ProjectALifeNPCs[/td][td]Colors its NPCs among the zombie dots[/td][td]Green by default (sky blue when it is the only one enabled)[/td][/tr]
 [tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3791152383]Dynamic Outposts[/url][/td][td]claimableoutposts_dynamic_hordes[/td][td]Outposts and infested points you can see are drawn on the mini-map[/td][td]Supply-type icons on a cream, green or red disc; red-ringed skull for infested points[/td][/tr]
-[tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url][/td][td]RandomAirdropsHF[/td][td]Airdrop drop points on the mini-map and the world map (singleplayer only)[/td][td]This pack's yellow-ringed airdrop icon[/td][/tr]
+[tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url][/td][td]RandomAirdropsHF[/td][td]Airdrop drop points on the mini-map and the world map[/td][td]This pack's yellow-ringed airdrop icon[/td][/tr]
 [/table]
 [h3]When a supported mod is not installed[/h3]
 [list]
@@ -84,13 +84,14 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url] (Mod ID: [b]RandomAirdropsHF[/b])
 [list]
 [*] [b]Before[/b]: the radio only names the place; you had to mark the drop point on the map yourself.
-[*] [b]What this pack adds[/b]: once the plane drops the airdrop, its drop point is drawn as a yellow-ringed airdrop icon labelled "Airdrop" on both the mini-map and the world map. When the mod removes the airdrop, the marker goes too.
-[*] [b]Singleplayer only[/b]: Random Airdrops HF itself does not support multiplayer, so this pack draws nothing in multiplayer.
-[*] [b]After loading a save[/b]: airdrops dropped before you loaded are not drawn, because the drop point is only captured when it drops. By default the mod clears old airdrops on load anyway.
+[*] [b]What this pack adds[/b]: once the plane drops the airdrop, its drop point is drawn as a yellow-ringed airdrop icon labelled "Airdrop" on both the mini-map and the world map.
+[*] [b]Singleplayer[/b]: when the mod removes the airdrop, the marker goes too. Airdrops dropped before you loaded a save are not drawn, because the drop point is only captured when it drops. By default the mod clears old airdrops on load anyway.
+[*] [b]Multiplayer[/b]: needs Random Airdrops HF 1.2.0 or later. The server does not tell you when it removes an airdrop, so this pack estimates it from the mod's sandbox option "Airdrop Removal Time" (24 hours by default): the marker goes at the (setting + 1)th full in-game hour after the drop. While "Disable Despawn" is on, the marker stays. If a player is near the drop point when time is up (that area is still loaded), the mod waits for a later hour to remove it, so the marker may go before the crate.
+[*] [b]Multiplayer shows drops made while you are online[/b]: after you reconnect or the server restarts, earlier airdrops are not drawn.
 [/list]
 [h3]How these two are supported[/h3]
 [list]
-[*] [b]Reading their internal data[/b]: neither mod offers an interface for other mods, so this pack reads their internal data directly; for Random Airdrops it also records where the plane drops, and the mod's own actions run unchanged.
+[*] [b]Reading their internal data[/b]: neither mod offers an interface for other mods, so this pack reads their internal data directly; for Random Airdrops it also records where the plane drops and, in multiplayer, reads its sandbox settings to time the marker. The mod's own actions run unchanged.
 [*] [b]When they update[/b]: this pack checks their Steam versions automatically every day. If something no longer matches, this pack draws nothing and leaves one line in the game log instead of causing errors, and we fix it as needed.
 [/list]
 === ⚠️ Multiplayer notes
@@ -98,7 +99,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [*] [b]Servers enable all three[/b]: the main mod, the third-party mod, and this pack.
 [*] [b]Servers can turn NPC colors off[/b]: when the sandbox option "Allow NPC dot colors" (on by default) is off, every player sees NPCs in the zombie color.
 [*] [b]Dynamic Outposts[/b]: works in multiplayer, using the outpost data the server sends you.
-[*] [b]Random Airdrops HF[/b]: the mod itself does not support multiplayer, so there are no airdrop markers in multiplayer.
+[*] [b]Random Airdrops HF[/b]: supports multiplayer from 1.2.0. Only airdrops dropped while you are online are drawn, and they disappear on a timer estimated from its "Airdrop Removal Time".
 [*] [b]Horse Mod in multiplayer[/b]: the pack itself works in multiplayer, but Horse Mod is currently labelled [b]MP SOON[/b] on the Workshop, and its description states that riding is not yet supported in MP.
 [*] [b]Upstream limits stay[/b]: this compatibility feature does not change or bypass those upstream limitations.
 [/list]
@@ -134,8 +135,9 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [/list]
 [h3]No airdrop marker?[/h3]
 [list]
-[*] It only works in singleplayer, and appears once the plane has dropped the airdrop.
-[*] Airdrops dropped before you loaded the save are not drawn.
+[*] It appears once the plane has dropped the airdrop.
+[*] Singleplayer: airdrops dropped before you loaded the save are not drawn.
+[*] Multiplayer: Random Airdrops HF needs 1.2.0 or later; airdrops dropped before you joined are not drawn.
 [/list]
 === 💬 Want another mod supported?
 To request support for another mod, post in the original thread using its format: [url=https://steamcommunity.com/workshop/filedetails/discussion/3765182411/586187095760055711/]Compatibility Guide & Requests[/url]

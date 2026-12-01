@@ -17,7 +17,7 @@ Random Airdrops HF 的空投畫成地圖標記。不複製第三方程式或素�
 | [B42] Bandits NPC | [3268487204](https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204) | `Bandits2` | 殭屍點位裡的 Bandits NPC 換成自己的顏色（預設天藍） |
 | Project A-Life [ALIFE NPCS] | [3803984183](https://steamcommunity.com/sharedfiles/filedetails/?id=3803984183) | `ProjectALifeNPCs` | 殭屍點位裡的 A-Life NPC 換成自己的顏色（預設綠；只啟用它時是天藍） |
 | Dynamic Outposts | [3791152383](https://steamcommunity.com/sharedfiles/filedetails/?id=3791152383) | `claimableoutposts_dynamic_hordes` | 你看得到的前哨站與感染點也畫在小地圖 |
-| Random Airdrops HF | [3789197845](https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845) | `RandomAirdropsHF` | 空投落點畫在小地圖與世界地圖（只有單機，該 MOD 不支援多人） |
+| Random Airdrops HF | [3789197845](https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845) | `RandomAirdropsHF` | 空投落點畫在小地圖與世界地圖（多人要 Random Airdrops HF 1.2.0 以上） |
 
 ### Companion Dogs 的顯示行為
 
@@ -62,14 +62,17 @@ Random Airdrops HF 的空投畫成地圖標記。不複製第三方程式或素�
 
 ### Random Airdrops HF 的顯示行為
 
-- 飛機投下空投時，落點畫成黃框空投圖示（附「空投」名稱），小地圖與世界地圖都有；空投被它移除後標記跟著消失。
-- 只在單機有效：Random Airdrops HF 本身不支援多人（伺服器直接呼叫客戶端函式），多人時本包不畫任何東西。
-- 讀檔後，讀檔前投下的空投不再畫（座標只在投下那一刻取得）；它預設在讀檔時清掉舊空投，所以通常沒差。
+- 飛機投下空投時，落點畫成黃框空投圖示（附「空投」名稱），小地圖與世界地圖都有。
+- 單機：空投被它移除後，標記跟著消失。讀檔後，讀檔前投下的空投不再畫（座標只在投下那一刻取得）；它預設在讀檔時清掉舊空投，所以通常沒差。
+- 多人（Random Airdrops HF 1.2.0 起支援）：伺服器移除空投時不通知客戶端，本包照它的沙盒「Airdrop Removal Time」
+  （預設 24 小時）估算，投下後第「設定值＋1」個遊戲內整點標記消失；「Disable Despawn」開著時一直畫。到期時落點附近有玩家
+  （那一帶還載入著），它會延到之後的整點才移除，標記可能比箱子先消失。
+- 多人只畫你在線時投下的空投；重新連線或伺服器重啟後，之前投下的不再畫。
 
 ### 讀第三方私有資料與上游監看
 
 Dynamic Outposts 與 Random Airdrops HF 沒有給其他 MOD 用的介面，本包直接讀它們的內部資料（Random Airdrops
-另外包住 `RandomAirdrops.FlyOver` 記下座標，照原樣呼叫原函式）。對不上時本包不畫、只在遊戲紀錄檔留一行，不會讓遊戲出錯。
+另外包住 `RandomAirdrops.FlyOver` 記下座標，照原樣呼叫原函式；多人時再讀它的沙盒設定算消失時間）。對不上時本包不畫、只在遊戲紀錄檔留一行，不會讓遊戲出錯。
 
 六個支援的 MOD 都登記在 `upstream.json`（本包依賴的字串），`upstream/<Workshop ID>.files.json` 存上次核對時的檔案
 SHA-256，不存對方檔案內容。GitHub Action（`.github/workflows/upstream-watch.yml`）每天台灣 11:23 查 Steam，有更新就
@@ -83,7 +86,7 @@ commit 後再關 issue；沒 ack 就關掉，隔天會再開一則。
 - 必要：`MinidoracatMiniMapFor42`（`mod.info` 以 `require=` 保證先載入）。
 - 選用：`CompanionDogs`、`Horse`、`Bandits2`、`ProjectALifeNPCs`、`claimableoutposts_dynamic_hordes`、`RandomAirdropsHF`。
   各自未啟用時安靜 no-op，不新增對應選項、不產生錯誤。
-- 遊戲版本跟隨主 MOD（目前需 Build 42.21.0 以上）；單機與多人皆可用（Random Airdrops HF 本身只支援單機）。
+- 遊戲版本跟隨主 MOD（目前需 Build 42.21.0 以上）；單機與多人皆可用。
   多人伺服器需啟用主 MOD、第三方 MOD與本相容包。
 - no-steam 本機伺服器的 `Mods=` 順序：
   `MinidoracatMiniMapFor42;CompanionDogs;Horse;Bandits2;ProjectALifeNPCs;claimableoutposts_dynamic_hordes;RandomAirdropsHF;MinidoracatMiniMapCompatFor42`。

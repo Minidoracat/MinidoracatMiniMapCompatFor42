@@ -161,6 +161,10 @@ local player = { md = {} }
 function player:getModData() return self.md end
 getSpecificPlayer = function(pn) if pn == 0 then return player end end
 getPlayer = function() return player end
+local mp, age = false, 0
+isClient = function() return mp end
+getGameTime = function() return { getWorldAgeHours = function() return age end } end
+SandboxVars = {}
 local globalModData = {}
 ModData = { get = function(key) return globalModData[key] end }
 local function capture(fn)
@@ -296,6 +300,80 @@ run({ "RandomAirdropsHF" }, markerApi)
 logs = capture(function() gameStart[1](); gameStart[1]() end)
 assert(#logs == 1 and logs[1]:find("FlyOver not found", 1, true), "FlyOver 不見時只 log 一次")
 
+-- 多人客戶端：伺服器廣播的 FlyOver 帶座標；伺服器移除時不通知，照 AirdropRemovalTimer 算到期（投下後第 timer + 1 個整點）
+local function mpRun(sandbox)
+    mp, flown = true, {}
+    SandboxVars = { AirdropMain = sandbox }
+    RandomAirdrops = { FlyOver = function(area, extra) flown[#flown + 1] = { area, extra }; return "orig" end }
+    SpawnedAirdrops = { { index = 7 } } -- 客戶端這張表沒人維護，多人時不得拿來判斷
+    providers, gameStart = {}, {}
+    messages = run({ "RandomAirdropsHF" }, markerApi)
+    gameStart[1]()
+    return providers[1][2]
+end
+local function ids(p)
+    tick()
+    local out = {}
+    for _, mk in ipairs(p(0, "mini").markers) do out[#out + 1] = mk.id end
+    table.sort(out)
+    return table.concat(out, " ")
+end
+age = 100.5
+provider = mpRun({ AirdropRemovalTimer = 24 })
+assert(ids(provider) == "", "多人客戶端不讀 SpawnedAirdrops，沒收到 FlyOver 就不畫")
+assert(RandomAirdrops.FlyOver({ x = 10640, y = 10438, z = 0 }, "x") == "orig" and #flown == 1 and flown[1][2] == "x",
+    "多人時包過的 FlyOver 也照原樣呼叫一次原函式")
+tick()
+m = provider(0, "mini").markers
+assert(#m == 1 and m[1].id == "ra:10640,10438" and m[1].x == 10640 and m[1].y == 10438
+    and m[1].label == "T:UI_MinidoracatMiniMapCompat_Airdrop" and provider(0, "world").markers[1] == m[1],
+    "多人時空投畫在伺服器送來的座標，兩張地圖都畫")
+age = 110.5
+RandomAirdrops.FlyOver({ x = 8060, y = 11710, z = 0 })
+age = 124.99
+assert(ids(provider) == "ra:10640,10438 ra:8060,11710", "計時 24：投下後第 25 個整點前還在")
+age = 125
+assert(ids(provider) == "ra:8060,11710", "第 25 個整點到了就不畫；後投下的另一個照自己的時間")
+age = 100
+assert(ids(provider) == "ra:8060,11710", "到期的空投不會因為時間倒退又出現")
+age = 130.5
+RandomAirdrops.FlyOver({ x = 8060, y = 11710, z = 0 })
+age = 135
+assert(ids(provider) == "ra:8060,11710", "同一個落點再投一次：只有一個標記，重新計時")
+age = 155
+assert(ids(provider) == "", "重新計時後照新的時間到期")
+
+-- 計時 0：下一個整點就移除；整點投下、本機時鐘慢幾秒（99.99）時算進新的那個小時，不會一出現就消失
+age = 99.99
+provider = mpRun({ AirdropRemovalTimer = 0 })
+RandomAirdrops.FlyOver({ x = 1, y = 2 })
+age = 100.9
+assert(ids(provider) == "ra:1,2", "計時 0：下一個整點前還在")
+age = 101
+assert(ids(provider) == "", "計時 0：下一個整點就不畫")
+age = 100.84 -- x:50 投下：+0.05 不能把它推進下一小時
+RandomAirdrops.FlyOver({ x = 5, y = 6 })
+age = 100.99
+assert(ids(provider) == "ra:5,6", "x:50 投下、計時 0：同一小時內還在")
+age = 101
+assert(ids(provider) == "", "x:50 投下、計時 0：下一個整點就不畫")
+
+-- 關閉移除（AirdropDisableDespawn）：一直畫；伺服器每小時現讀這個選項，這裡也現讀
+age = 10
+provider = mpRun({ AirdropRemovalTimer = 1, AirdropDisableDespawn = true })
+RandomAirdrops.FlyOver({ x = 1, y = 2 })
+age = 5000
+assert(ids(provider) == "ra:1,2", "關閉移除時過了時間也照畫")
+SandboxVars.AirdropMain.AirdropDisableDespawn = false
+assert(ids(provider) == "", "重新開啟移除後照時間判斷")
+
+-- 讀不到計時（它改了沙盒選項名）：不畫、只 log 一次，原函式照樣呼叫
+provider = mpRun(nil)
+logs = capture(function() RandomAirdrops.FlyOver({ x = 1, y = 2 }); RandomAirdrops.FlyOver({ x = 3, y = 4 }) end)
+assert(#flown == 2 and ids(provider) == "" and #logs == 1 and logs[1]:find("AirdropRemovalTimer", 1, true),
+    "讀不到 AirdropRemovalTimer 時不畫、只 log 一次")
+mp = false
+
 -- 兩個都啟用：小地圖有前哨站與空投，世界地圖只有空投；主 MOD 太舊時只 log 一次
 outpostsFixture()
 RandomAirdrops = { FlyOver = function() return "orig" end }
@@ -309,4 +387,4 @@ assert(#provider(0, "mini").markers == 6 and #provider(0, "world").markers == 1,
 messages = run({ "claimableoutposts_dynamic_hordes", "RandomAirdropsHF" }, { markerApiVersion = 0 })
 assert(#messages == 1 and messages[1]:find("registerMarkerProvider", 1, true), "主 MOD 沒有 marker API 時只 log 一次")
 
-print("marker compat: outposts/infestation/authoritative/disabled/errors/missing-texture/airdrops/both/missing-api cases passed")
+print("marker compat: outposts/infestation/authoritative/disabled/errors/missing-texture/airdrops/mp-airdrops/both/missing-api cases passed")

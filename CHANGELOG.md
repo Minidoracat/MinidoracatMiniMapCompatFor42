@@ -1,5 +1,13 @@
 # Changelog
 
+## [Unreleased]
+
+### 新增
+
+- **Random Airdrops HF 的空投標記支援多人**：Random Airdrops HF 1.2.0 起支援多人，本包跟著支援。你在線時飛機投下的空投，落點在小地圖與世界地圖畫成黃框空投圖示並寫「空投」，和單機一樣。伺服器移除空投時不會通知客戶端，所以標記照它的沙盒「Airdrop Removal Time」（預設 24 小時）估算，投下後第「設定值＋1」個遊戲內整點消失；「Disable Despawn」開著時一直顯示。你上線前投下的空投不會顯示，重新連線或伺服器重啟後也不再顯示之前的空投。到期時落點附近有玩家（那一帶還載入著），它會延到之後的整點才移除，標記可能比箱子先消失。單機行為不變。
+
+> 技術要點：多人客戶端（`isClient()`）照舊經包住的 `RandomAirdrops.FlyOver` 取得伺服器廣播的座標（Random Airdrops HF 1.2.0 改由 `sendServerCommand("RandomAirdropsHF", "FlyOver", …)` 通知客戶端），到期時間記成 `floor(getWorldAgeHours() + 0.05) + AirdropRemovalTimer + 1`；客戶端的 `SpawnedAirdrops` 沒人維護，多人時不讀。不新增伺服器端程式或網路指令。
+
 ## [42.22.2-0.5.0] - 2026-11-15
 
 ### 新增

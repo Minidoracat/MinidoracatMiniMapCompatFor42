@@ -16,7 +16,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [/olist]
 [list]
 [*] [b]遊戲版本[/b]：跟隨主 MOD（目前需 Build 42.21.0 以上）。
-[*] [b]模式[/b]：單機與多人都能用（Random Airdrops HF 本身只支援單機）。
+[*] [b]模式[/b]：單機與多人都能用（Random Airdrops HF 的多人要 1.2.0 以上）。
 [/list]
 === 🧰 目前支援
 [table]
@@ -26,7 +26,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204][B42] Bandits NPC[/url][/td][td]Bandits2[/td][td]殭屍點位裡的 NPC 換色[/td][td]預設天藍[/td][/tr]
 [tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3803984183]Project A-Life [ALIFE NPCS][/url][/td][td]ProjectALifeNPCs[/td][td]殭屍點位裡的 NPC 換色[/td][td]預設綠（只啟用它時是天藍）[/td][/tr]
 [tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3791152383]Dynamic Outposts[/url][/td][td]claimableoutposts_dynamic_hordes[/td][td]看得到的前哨站與感染點畫在小地圖[/td][td]物資類型圖示，米色／綠／紅底；感染點紅框骷髏[/td][/tr]
-[tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url][/td][td]RandomAirdropsHF[/td][td]空投落點畫在小地圖與世界地圖（只有單機）[/td][td]本包黃框空投圖示[/td][/tr]
+[tr][td][url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url][/td][td]RandomAirdropsHF[/td][td]空投落點畫在小地圖與世界地圖[/td][td]本包黃框空投圖示[/td][/tr]
 [/table]
 [h3]沒裝對應 MOD 時[/h3]
 [list]
@@ -84,13 +84,14 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url]（Mod ID：[b]RandomAirdropsHF[/b]）
 [list]
 [*] [b]原本的樣子[/b]：無線電只報地名，落點要自己在地圖上標。
-[*] [b]本包加上的[/b]：飛機投下空投後，落點在小地圖與世界地圖畫成黃框空投圖示，旁邊寫「空投」。空投被它移除後，標記跟著消失。
-[*] [b]只有單機[/b]：Random Airdrops HF 本身不支援多人，多人時本包不畫任何東西。
-[*] [b]讀檔後[/b]：讀檔前投下的空投不再畫，因為落點只在投下那一刻取得。它預設讀檔時會清掉舊空投，通常沒差。
+[*] [b]本包加上的[/b]：飛機投下空投後，落點在小地圖與世界地圖畫成黃框空投圖示，旁邊寫「空投」。
+[*] [b]單機[/b]：空投被它移除後，標記跟著消失。讀檔前投下的空投，讀檔後不再畫，因為落點只在投下那一刻取得；它預設讀檔時會清掉舊空投，通常沒差。
+[*] [b]多人[/b]：要 Random Airdrops HF 1.2.0 以上。伺服器移除空投時不會通知你，本包照它的沙盒「Airdrop Removal Time」（預設 24 小時）估算，投下後第「設定值＋1」個遊戲內整點標記消失；「Disable Despawn」開著時一直畫。到期時落點附近有玩家（那一帶還載入著），它會延到之後的整點才移除，標記可能比箱子先消失。
+[*] [b]多人只畫在線時投下的[/b]：重新連線或伺服器重啟後，之前投下的空投不再畫。
 [/list]
 [h3]這兩個 MOD 怎麼支援[/h3]
 [list]
-[*] [b]讀它們的內部資料[/b]：這兩個 MOD 沒有給其他 MOD 用的介面，本包直接讀它們的內部資料；Random Airdrops 還要記下飛機投下的位置，它自己的動作照原樣進行。
+[*] [b]讀它們的內部資料[/b]：這兩個 MOD 沒有給其他 MOD 用的介面，本包直接讀它們的內部資料；Random Airdrops 還要記下飛機投下的位置，多人時再讀它的沙盒設定算消失時間，它自己的動作照原樣進行。
 [*] [b]它們更新時[/b]：本包每天自動比對這兩個 MOD 在 Steam 上的版本。對不上時本包不畫、只在遊戲紀錄檔留一行，不會讓遊戲出錯，我們再視情況跟著修。
 [/list]
 === ⚠️ 多人注意
@@ -98,7 +99,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [*] [b]伺服器要啟用三者[/b]：主 MOD、第三方 MOD 與本相容包。
 [*] [b]NPC 換色可由伺服器關閉[/b]：沙盒選項「允許 NPC 點位換色」（預設開）關閉時，所有玩家的 NPC 照殭屍色顯示。
 [*] [b]Dynamic Outposts[/b]：多人可用，用的是伺服器送給你的前哨站資料。
-[*] [b]Random Airdrops HF[/b]：它本身不支援多人，多人時沒有空投標記。
+[*] [b]Random Airdrops HF[/b]：1.2.0 起支援多人。只畫你在線時投下的空投，消失時間照它的「Airdrop Removal Time」估算。
 [*] [b]Horse Mod 的多人限制[/b]：相容包本身可用於多人，但 Horse Mod 目前在 Workshop 標示 [b]MP SOON[/b]，其說明也寫明騎乘尚未支援多人。
 [*] [b]不繞過上游限制[/b]：本相容功能不會改變或繞過 Horse Mod 的多人限制。
 [/list]
@@ -134,8 +135,9 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [/list]
 [h3]沒看到空投標記？[/h3]
 [list]
-[*] 只在單機有效，要等飛機投下後才出現。
-[*] 讀檔前投下的空投，讀檔後不畫。
+[*] 要等飛機投下後才出現。
+[*] 單機：讀檔前投下的空投，讀檔後不畫。
+[*] 多人：Random Airdrops HF 要 1.2.0 以上；你上線前投下的空投不畫。
 [/list]
 === 💬 想支援其他 MOD
 想支援其他 MOD，請到原串照格式許願：[url=https://steamcommunity.com/workshop/filedetails/discussion/3765182411/586187095760055679/]相容包說明＆支援許願[/url]
