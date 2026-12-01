@@ -1,19 +1,19 @@
-[h1]Minidoracat MiniMap - MOD Compatibility for B42 42.22.2-0.5.0[/h1]
-[i]2026-11-15[/i]
+[h1]Minidoracat MiniMap - MOD Compatibility for B42 42.22.2-0.6.0[/h1]
+[i]2026-12-01[/i]
 
 [b]English summary[/b]
 [list]
-[*] Companion Dogs wolves: with Companion Dogs enabled, "Wolves (loaded nearby)" now has its own entry in the animal species filter, with a wolf-head symbol and a colored wolf icon. Before, wolves only showed as a generic paw print that could not be turned off.
-[*] Wolves need Companion Dogs 0.9.0 or newer; with an older version the filter entry is there but shows nothing.
-[*] The in-game mod list cover now uses a real in-game screenshot.
+[*] Random Airdrops HF airdrops now show in multiplayer too (needs Random Airdrops HF 1.2.0 or later): the mini-map and world map draw the yellow-ringed airdrop icon and "Airdrop" label, same as single-player.
+[*] The server does not tell you when it removes an airdrop, so the marker goes at the in-game hour the "Airdrop Removal Time" sandbox option predicts. With "Disable Despawn" on, it stays.
+[*] Only airdrops dropped while you are online are shown. After you reconnect or the server restarts, earlier airdrops are no longer shown.
 [/list]
 
 [h3]✨ 新增[/h3]
 [list]
-[*] [b]支援 Companion Dogs 的狼[/b]：Companion Dogs 0.9.0 加入會攻擊玩家的狼。啟用 Companion Dogs 時，動物物種篩選多一格「狼（附近已載入）」，可以單獨開關；符號風格用狼頭符號，彩圖風格用彩色狼圖。之前狼和不認得的動物一樣只畫成腳印，也關不掉。和狗一樣，要先開主 MOD 的動物圖標，而且只顯示附近已載入的狼。Companion Dogs 還沒更新到 0.9.0 時，篩選會多這一格但沒有狼可顯示。
-[/list]
-
-[h3]🔄 變更[/h3]
+[*] [b]Random Airdrops HF 的空投標記支援多人[/b]：Random Airdrops HF 1.2.0 起支援多人，本包跟著支援。你在線時投下的空投，落點在小地圖與世界地圖畫成黃框空投圖示並寫「空投」，和單機一樣；單機行為不變。
 [list]
-[*] [b]遊戲內 MOD 清單的封面換成實機畫面[/b]：小地圖上有狗和馬的特寫，和 Workshop 頁面的封面一致。
+[*] 伺服器移除空投時不會通知客戶端，所以標記照它的沙盒「Airdrop Removal Time」（預設 24 小時）估算，投下後第「設定值＋1」個遊戲內整點消失；「Disable Despawn」開著時一直顯示。
+[*] 你上線前投下的空投不會顯示，重新連線或伺服器重啟後也不再顯示之前的空投。
+[*] 到期時落點附近有玩家（那一帶還載入著），它會延到之後的整點才移除，標記可能比箱子先消失。
+[/list]
 [/list]
