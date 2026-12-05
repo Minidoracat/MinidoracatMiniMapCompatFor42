@@ -1,5 +1,16 @@
 # Changelog
 
+## [Unreleased]
+
+### 新增
+
+- **支援 CD: Cats 的貓**：啟用 Companion Dogs 的 addon「CD: Cats」時，動物物種篩選多一格「貓（附近已載入）」，可以單獨開關；符號風格用貓符號，彩圖風格用彩色貓圖。
+  - 之前貓和不認得的動物一樣只畫成腳印，篩選清單裡也沒有它、關不掉。
+  - 和狗、狼一樣，要先開主 MOD 的動物圖標，而且只顯示附近已載入的貓。CD: Cats 本身需要 Companion Dogs 0.7.0 以上。
+  - 沒啟用 CD: Cats 時不新增選項；Companion Dogs 自己的爪印標記照常顯示。
+
+> 技術要點：`registerAnimalGroup` 多登記 group `cat`（Mod ID `CompanionCat`），符號 `media/ui/MinidoracatMiniMapCompat/map_cat.png`、彩圖 `media/textures/Item_MinidoracatMiniMapCompat_Cat.png`，兩張都是本包自製。登記順序是狗、狼、貓、馬。
+
 ## [42.22.2-0.6.0] - 2026-12-01
 
 ### 新增

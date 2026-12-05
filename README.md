@@ -13,6 +13,7 @@ Random Airdrops HF 的空投畫成地圖標記。不複製第三方程式或素�
 | 第三方 MOD | Workshop | Mod ID | 提供的相容功能 |
 | --- | --- | --- | --- |
 | Companion Dogs [ALPHA] | [3740052292](https://steamcommunity.com/sharedfiles/filedetails/?id=3740052292) | `CompanionDogs` | 將 `dog` 與 `wolf` 加入物種篩選；狗的符號風格使用原版爪印，彩圖風格使用本包狗圖；狼使用本包自製的狼頭符號與彩色狼圖 |
+| CD: Cats | [3791294616](https://steamcommunity.com/sharedfiles/filedetails/?id=3791294616) | `CompanionCat` | 將 `cat` 加入物種篩選（需要 Companion Dogs 0.7.0 以上）；使用本包自製的貓符號與彩色貓圖 |
 | Horse Mod [B42.14+/MP SOON] | [3661336777](https://steamcommunity.com/sharedfiles/filedetails/?id=3661336777) | `Horse` | 將 `horse` 加入物種篩選；提供本包自製的馬符號與彩圖 |
 | [B42] Bandits NPC | [3268487204](https://steamcommunity.com/sharedfiles/filedetails/?id=3268487204) | `Bandits2` | 殭屍點位裡的 Bandits NPC 換成自己的顏色（預設天藍） |
 | Project A-Life [ALIFE NPCS] | [3803984183](https://steamcommunity.com/sharedfiles/filedetails/?id=3803984183) | `ProjectALifeNPCs` | 殭屍點位裡的 A-Life NPC 換成自己的顏色（預設綠；只啟用它時是天藍） |
@@ -31,6 +32,10 @@ Random Airdrops HF 的空投畫成地圖標記。不複製第三方程式或素�
 - Companion Dogs 0.9.0 起有會攻擊玩家的狼（沙盒「Aggressive animals」開啟時狼群出現在森林）。附近已載入且
   `group=wolf` 的狼會出現在獨立「狼」篩選項，符號風格用本包狼頭符號、彩圖風格用本包彩色狼圖；可在篩選個別取消「狼」。
 - Companion Dogs 舊版沒有狼時，篩選仍會多一格「狼」，但不會有東西。
+- 搭配 addon [CD: Cats](https://steamcommunity.com/sharedfiles/filedetails/?id=3791294616)（Mod ID `CompanionCat`，需要
+  Companion Dogs 0.7.0 以上；11 種毛色，流浪貓出現在住家、商店與寵物店，沙盒有 `CatSpawnMultiplier`）時，附近已載入且
+  `group=cat` 的貓會出現在獨立「貓」篩選項，符號風格用本包貓符號、彩圖風格用本包彩色貓圖；可在篩選個別取消「貓」。
+  未啟用 CD: Cats 時不會出現這格，Companion Dogs 原本的爪印 marker 也保持原樣。
 
 ### Horse Mod 的顯示行為
 
@@ -49,7 +54,7 @@ Random Airdrops HF 的空投畫成地圖標記。不複製第三方程式或素�
   「NPC 用另一種顏色」預設開，每個 NPC MOD 一列「點顏色」可以改顏色。那個分類的說明行會寫出目前認得哪些 NPC MOD。
 - 顯示距離、上限、掃描間隔都和殭屍點相同，看得到的範圍不會變大；伺服器沙盒「允許 NPC 點位換色」關閉時不分顏色。
 - 需要主 MOD 支援 NPC 換色的版本（`npcApiVersion` 1 以上）；主 MOD 太舊時本包只在遊戲紀錄檔留一行提示，
-  NPC 照殭屍色顯示，狗與馬的支援照常。
+  NPC 照殭屍色顯示，動物篩選的支援照常。
 - 不做：Bandits 的據點、全地圖遊蕩隊、敵友分色。本包不讀兩個 MOD 的私有資料，也不呼叫它們的程式。
 
 ### Dynamic Outposts 的顯示行為
@@ -74,7 +79,7 @@ Random Airdrops HF 的空投畫成地圖標記。不複製第三方程式或素�
 Dynamic Outposts 與 Random Airdrops HF 沒有給其他 MOD 用的介面，本包直接讀它們的內部資料（Random Airdrops
 另外包住 `RandomAirdrops.FlyOver` 記下座標，照原樣呼叫原函式；多人時再讀它的沙盒設定算消失時間）。對不上時本包不畫、只在遊戲紀錄檔留一行，不會讓遊戲出錯。
 
-六個支援的 MOD 都登記在 `upstream.json`（本包依賴的字串），`upstream/<Workshop ID>.files.json` 存上次核對時的檔案
+七個支援的 MOD 都登記在 `upstream.json`（本包依賴的字串），`upstream/<Workshop ID>.files.json` 存上次核對時的檔案
 SHA-256，不存對方檔案內容。GitHub Action（`.github/workflows/upstream-watch.yml`）每天台灣 11:23 查 Steam，有更新就
 匿名下載、比對檔案與依賴的字串，開一則 label `upstream-update` 的 issue（同一版只通知一次）；不是每次更新都要跟著改。
 標題有「⚠ 契約字串不見」代表對應的功能很可能已經失效，要優先看。處理完用
@@ -84,12 +89,12 @@ commit 後再關 issue；沒 ack 就關掉，隔天會再開一則。
 ## 安裝與依賴
 
 - 必要：`MinidoracatMiniMapFor42`（`mod.info` 以 `require=` 保證先載入）。
-- 選用：`CompanionDogs`、`Horse`、`Bandits2`、`ProjectALifeNPCs`、`claimableoutposts_dynamic_hordes`、`RandomAirdropsHF`。
+- 選用：`CompanionDogs`、`CompanionCat`、`Horse`、`Bandits2`、`ProjectALifeNPCs`、`claimableoutposts_dynamic_hordes`、`RandomAirdropsHF`。
   各自未啟用時安靜 no-op，不新增對應選項、不產生錯誤。
 - 遊戲版本跟隨主 MOD（目前需 Build 42.21.0 以上）；單機與多人皆可用。
   多人伺服器需啟用主 MOD、第三方 MOD與本相容包。
 - no-steam 本機伺服器的 `Mods=` 順序：
-  `MinidoracatMiniMapFor42;CompanionDogs;Horse;Bandits2;ProjectALifeNPCs;claimableoutposts_dynamic_hordes;RandomAirdropsHF;MinidoracatMiniMapCompatFor42`。
+  `MinidoracatMiniMapFor42;CompanionDogs;CompanionCat;Horse;Bandits2;ProjectALifeNPCs;claimableoutposts_dynamic_hordes;RandomAirdropsHF;MinidoracatMiniMapCompatFor42`。
 - `link_workshop.bat` 卸載只歸檔本相容包的受管副本，不移除主 MOD、CompanionDogs、Horse 或其他 MOD。
 
 ## 為什麼獨立專案
@@ -122,8 +127,8 @@ MinidoracatMiniMapCompatFor42/
         ├── lua/
         │   ├── client/MinidoracatMiniMapCompat.lua
         │   └── shared/Translate/<16 個語系：AR,CH,CN,DE,EN,ES,ES_CL,ES_MX,FR,JP,KO,PL,PT,PTBR,RU,TR>/UI.json
-        ├── textures/Item_MinidoracatMiniMapCompat_{Dog,Horse,Wolf}.png
-        └── ui/MinidoracatMiniMapCompat/{map_horse,map_wolf,marker_disc,infested,airdrop}.png
+        ├── textures/Item_MinidoracatMiniMapCompat_{Cat,Dog,Horse,Wolf}.png
+        └── ui/MinidoracatMiniMapCompat/{map_cat,map_horse,map_wolf,marker_disc,infested,airdrop}.png
 ```
 
 ## 測試
@@ -153,7 +158,7 @@ uv run --no-project python -B scripts/publish_workshop.py --mode all --dry-run  
 
 ## 授權
 
-本專案自有程式碼、設定與圖標以 [MIT License](LICENSE) 釋出。Companion Dogs、
+本專案自有程式碼、設定與圖標以 [MIT License](LICENSE) 釋出。Companion Dogs、CD: Cats、
 [Horse Mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3661336777)、Bandits、Project A-Life、Dynamic Outposts
 與 Random Airdrops HF 的程式及素材均不包含在本專案內，權利與使用規範屬各自原作者；Horse Mod 仍是必要的原始內容來源。
 前哨站圖示在執行時借用主 MOD 的資源點圖示（同作者、MIT），本包不另附。
