@@ -1,6 +1,7 @@
 {
   "UI_MinidoracatMiniMapCompat_Dog": "Dogs (loaded nearby)",
   "UI_MinidoracatMiniMapCompat_Wolf": "Wolves (loaded nearby)",
+  "UI_MinidoracatMiniMapCompat_Cat": "Cats (loaded nearby)",
   "UI_MinidoracatMiniMapCompat_Horse": "Horses (loaded nearby)",
   "UI_MinidoracatMiniMapCompat_Bandits": "Bandits",
   "UI_MinidoracatMiniMapCompat_ALife": "Project A-Life",

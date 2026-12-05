@@ -48,6 +48,10 @@ registerIfActive("CompanionDogs", "dog", "UI_MinidoracatMiniMapCompat_Dog", nil,
 registerIfActive("CompanionDogs", "wolf", "UI_MinidoracatMiniMapCompat_Wolf",
     "media/ui/MinidoracatMiniMapCompat/map_wolf.png",
     "media/textures/Item_MinidoracatMiniMapCompat_Wolf.png")
+-- CD: Cats（Companion Dogs 的 addon，require=CompanionDogs）的貓是 group cat
+registerIfActive("CompanionCat", "cat", "UI_MinidoracatMiniMapCompat_Cat",
+    "media/ui/MinidoracatMiniMapCompat/map_cat.png",
+    "media/textures/Item_MinidoracatMiniMapCompat_Cat.png")
 registerIfActive("Horse", "horse", "UI_MinidoracatMiniMapCompat_Horse",
     "media/ui/MinidoracatMiniMapCompat/map_horse.png",
     "media/textures/Item_MinidoracatMiniMapCompat_Horse.png")

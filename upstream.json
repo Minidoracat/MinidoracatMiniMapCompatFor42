@@ -38,6 +38,34 @@
       "acked_title": "Companion Dogs [ALPHA]"
     },
     {
+      "wid": "3791294616",
+      "mod_id": "CompanionCat",
+      "name": "CD: Cats",
+      "used_by": "動物 group 登記：registerAnimalGroup(\"cat\")（MinidoracatMiniMapCompat.lua registerIfActive）",
+      "watch_files": [
+        "mods/CompanionCat/42/media/lua/shared/Definitions/animal/CatDefinitions.lua"
+      ],
+      "contracts": [
+        {
+          "text": "id=CompanionCat",
+          "files": [
+            "mods/CompanionCat/42/mod.info"
+          ],
+          "why": "isModActive 用這個 mod id 判斷要不要登記"
+        },
+        {
+          "text": "catmale.group = \"cat\"",
+          "files": [
+            "mods/CompanionCat/42/media/lua/shared/Definitions/animal/CatDefinitions.lua"
+          ],
+          "why": "本包登記的貓 group 名稱；改名「貓」篩選就篩不到"
+        }
+      ],
+      "recheck": "mod id 與 CatDefinitions 裡貓（catpup／catfemale／catmale）的 group 是否仍是 cat；新增其他動物時看它用哪個 group。",
+      "acked_time_updated": 1795156157,
+      "acked_title": "CD: Cats"
+    },
+    {
       "wid": "3661336777",
       "mod_id": "Horse",
       "name": "Horse",

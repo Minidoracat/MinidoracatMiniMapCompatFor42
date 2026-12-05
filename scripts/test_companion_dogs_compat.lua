@@ -68,6 +68,15 @@ assert(registerCalls[2][2] == "wolf"
     "CompanionDogs 的狼註冊參數錯誤")
 
 registerCalls = {}
+run({ "MinidoracatMiniMapFor42", "CompanionDogs", "CompanionCat" }, api)
+assert(#registerCalls == 3 and registerCalls[3][1] == "MinidoracatMiniMapCompatFor42"
+    and registerCalls[3][2] == "cat"
+    and registerCalls[3][3] == "UI_MinidoracatMiniMapCompat_Cat"
+    and registerCalls[3][4] == "media/ui/MinidoracatMiniMapCompat/map_cat.png"
+    and registerCalls[3][5] == "media/textures/Item_MinidoracatMiniMapCompat_Cat.png",
+    "CD: Cats 啟用時應在狗、狼之後註冊貓，參數正確")
+
+registerCalls = {}
 run({ "MinidoracatMiniMapFor42", "Horse" }, api)
 assert(#registerCalls == 1, "Horse 啟用時應只註冊一次")
 assert(registerCalls[1][1] == "MinidoracatMiniMapCompatFor42"
@@ -78,16 +87,16 @@ assert(registerCalls[1][1] == "MinidoracatMiniMapCompatFor42"
     "Horse 註冊參數錯誤")
 
 registerCalls = {}
-run({ "CompanionDogs", "Horse" }, api)
-assert(#registerCalls == 3 and registerCalls[1][2] == "dog" and registerCalls[2][2] == "wolf"
-    and registerCalls[3][2] == "horse",
-    "兩個上游 MOD 同時啟用時應各註冊一次且順序固定")
+run({ "Horse", "CompanionCat", "CompanionDogs" }, api)
+assert(#registerCalls == 4 and registerCalls[1][2] == "dog" and registerCalls[2][2] == "wolf"
+    and registerCalls[3][2] == "cat" and registerCalls[4][2] == "horse",
+    "動物 MOD 同時啟用時應各註冊一次，順序固定狗、狼、貓、馬（與 Mods= 排序無關）")
 
 messages = run({ "CompanionDogs", "Horse" }, nil)
 assert(#messages == 1 and messages[1]:find("registerAnimalGroup", 1, true),
     "舊版主 MOD 缺少 API 時應留下可診斷訊息")
 
-print("animal compat: inactive/dog/horse/both/missing-api cases passed")
+print("animal compat: inactive/dog/cat/horse/all/missing-api cases passed")
 
 local BANDITS = { "MinidoracatMiniMapCompatFor42", "bandits", "UI_MinidoracatMiniMapCompat_Bandits", "Bandit" }
 local ALIFE = { "MinidoracatMiniMapCompatFor42", "alife", "UI_MinidoracatMiniMapCompat_ALife", "ALifeActor" }
