@@ -1,19 +1,19 @@
-[h1]Minidoracat MiniMap - MOD Compatibility for B42 42.22.2-0.6.0[/h1]
-[i]2026-12-01[/i]
+[h1]Minidoracat MiniMap - MOD Compatibility for B42 42.22.2-0.7.0[/h1]
+[i]2026-12-05[/i]
 
 [b]English summary[/b]
 [list]
-[*] Random Airdrops HF airdrops now show in multiplayer too (needs Random Airdrops HF 1.2.0 or later): the mini-map and world map draw the yellow-ringed airdrop icon and "Airdrop" label, same as single-player.
-[*] The server does not tell you when it removes an airdrop, so the marker goes at the in-game hour the "Airdrop Removal Time" sandbox option predicts. With "Disable Despawn" on, it stays.
-[*] Only airdrops dropped while you are online are shown. After you reconnect or the server restarts, earlier airdrops are no longer shown.
+[*] CD: Cats support: with the Companion Dogs addon "CD: Cats" enabled, the animal species filter gets a "Cats (loaded nearby)" entry you can turn on or off.
+[*] Cats use their own symbol, or a colored cat icon in the item-icon style. Before, they showed as a plain paw print and could not be hidden.
+[*] As with dogs and wolves, turn on the main mod's animal icons first; only cats loaded near you are shown.
 [/list]
 
 [h3]✨ 新增[/h3]
 [list]
-[*] [b]Random Airdrops HF 的空投標記支援多人[/b]：Random Airdrops HF 1.2.0 起支援多人，本包跟著支援。你在線時投下的空投，落點在小地圖與世界地圖畫成黃框空投圖示並寫「空投」，和單機一樣；單機行為不變。
+[*] [b]支援 CD: Cats 的貓[/b]：啟用 Companion Dogs 的 addon「CD: Cats」時，動物物種篩選多一格「貓（附近已載入）」，可以單獨開關；符號風格用貓符號，彩圖風格用彩色貓圖。
 [list]
-[*] 伺服器移除空投時不會通知客戶端，所以標記照它的沙盒「Airdrop Removal Time」（預設 24 小時）估算，投下後第「設定值＋1」個遊戲內整點消失；「Disable Despawn」開著時一直顯示。
-[*] 你上線前投下的空投不會顯示，重新連線或伺服器重啟後也不再顯示之前的空投。
-[*] 到期時落點附近有玩家（那一帶還載入著），它會延到之後的整點才移除，標記可能比箱子先消失。
+[*] 之前貓和不認得的動物一樣只畫成腳印，篩選清單裡也沒有它、關不掉。
+[*] 和狗、狼一樣，要先開主 MOD 的動物圖標，而且只顯示附近已載入的貓。CD: Cats 本身需要 Companion Dogs 0.7.0 以上。
+[*] 沒啟用 CD: Cats 時不新增選項；Companion Dogs 自己的爪印標記照常顯示。
 [/list]
 [/list]
