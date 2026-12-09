@@ -90,7 +90,7 @@
         }
       ],
       "recheck": "mod id 與 HorseDefinitions 裡的 group 是否仍是 horse。",
-      "acked_time_updated": 1787504703,
+      "acked_time_updated": 1796512901,
       "acked_title": "Horse Mod [B42.20+/MP]"
     },
     {
@@ -440,7 +440,7 @@
         }
       ],
       "recheck": "ClaimableOutposts_MapIcons.lua 的 CO_IsOutpostVisibleOnMap、CO_GetMapOutposts、CO_GetOutpostStateReadOnly、CO_IsOutpostDiscoveredOnMap、CO_IsInfestationPointActive 判斷有沒有改（本包 addOutposts 照它重寫）；Client 快取欄位、ModData 結構、state 欄位、感染點索引規則與 SatelliteOverridePolicy 是否還一樣。",
-      "acked_time_updated": 1794004866,
+      "acked_time_updated": 1796746370,
       "acked_title": "Dynamic Outposts"
     },
     {
