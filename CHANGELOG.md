@@ -1,5 +1,15 @@
 # Changelog
 
+## [42.23.0-0.7.1] - 2026-12-15
+
+### 變更
+
+- **支援 Project Zomboid 42.23.0**：這版起需要遊戲 42.23.0（主 MOD 的 42.23.0 版也一樣），還在 42.22.2 的玩家與伺服器請先更新遊戲。
+  - 狗、狼、貓、馬的物種篩選，Bandits 與 Project A-Life 的 NPC 換色，前哨站與空投標記都照舊，不必改設定。
+  - 本包不存任何資料，升級不用搬檔。
+
+> 技術要點：`versionMin` 42.19.0 → 42.23.0：主 MOD 42.23.0-0.63.0 與它依賴的 UI 框架都要 42.23.0，本包經 `require=` 本來就跟著。42.22.2→42.23.0 反編譯比對本包呼叫的引擎 API（`getActivatedMods`、`getTexture`、`getText`、`getTimestampMs`、`getSpecificPlayer`、`getPlayer`、`isClient`、`GameTime.getWorldAgeHours`、`ModData.get`、`OnGameStart`）沒有改；`require=` 仍先載主 MOD（`loadModAndRequired` 只改成以解析後的 id 記載入序）。主 MOD 的 `registerAnimalGroup`／`registerNpcTag`／`registerMarkerProvider` 未改；本包沒有 `compat-4222` 舊引擎分支、也不讀寫檔案。
+
 ## [42.22.2-0.7.0] - 2026-12-05
 
 ### 新增

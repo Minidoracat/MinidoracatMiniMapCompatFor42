@@ -15,7 +15,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [*] [b]前哨站與空投[/b]：不用設定，啟用 Dynamic Outposts 或 Random Airdrops HF 後就會畫在小地圖。
 [/olist]
 [list]
-[*] [b]遊戲版本[/b]：跟隨主 MOD（目前需 Build 42.21.0 以上）。
+[*] [b]遊戲版本[/b]：需 Build 42.23.0 以上（與主 MOD 相同）。
 [*] [b]模式[/b]：單機與多人都能用（Random Airdrops HF 的多人要 1.2.0 以上）。
 [/list]
 === 🧰 目前支援

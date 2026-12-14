@@ -15,7 +15,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [*] [b]Outposts and airdrops[/b]: nothing to set up; with Dynamic Outposts or Random Airdrops HF enabled they show on the mini-map.
 [/olist]
 [list]
-[*] [b]Game version[/b]: follows the main mod (currently Build 42.21.0 or later).
+[*] [b]Game version[/b]: Build 42.23.0 or later (same as the main mod).
 [*] [b]Modes[/b]: works in both singleplayer and multiplayer (Random Airdrops HF needs 1.2.0 or later for multiplayer).
 [/list]
 === 🧰 Currently supported

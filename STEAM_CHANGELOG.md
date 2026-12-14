@@ -1,19 +1,18 @@
-[h1]Minidoracat MiniMap - MOD Compatibility for B42 42.22.2-0.7.0[/h1]
-[i]2026-12-05[/i]
+[h1]Minidoracat MiniMap - MOD Compatibility for B42 42.23.0-0.7.1[/h1]
+[i]2026-12-15[/i]
 
 [b]English summary[/b]
 [list]
-[*] CD: Cats support: with the Companion Dogs addon "CD: Cats" enabled, the animal species filter gets a "Cats (loaded nearby)" entry you can turn on or off.
-[*] Cats use their own symbol, or a colored cat icon in the item-icon style. Before, they showed as a plain paw print and could not be hidden.
-[*] As with dogs and wolves, turn on the main mod's animal icons first; only cats loaded near you are shown.
+[*] Now requires Project Zomboid 42.23.0, same as the main mod. Players and servers still on 42.22.2 need to update the game first.
+[*] Species filters for dogs, wolves, cats and horses, Bandits and Project A-Life NPC colors, and outpost and airdrop markers work as before; no settings to change.
+[*] This pack stores no data, so there is nothing to migrate.
 [/list]
 
-[h3]✨ 新增[/h3]
+[h3]🔄 變更[/h3]
 [list]
-[*] [b]支援 CD: Cats 的貓[/b]：啟用 Companion Dogs 的 addon「CD: Cats」時，動物物種篩選多一格「貓（附近已載入）」，可以單獨開關；符號風格用貓符號，彩圖風格用彩色貓圖。
+[*] [b]支援 Project Zomboid 42.23.0[/b]：這版起需要遊戲 42.23.0（主 MOD 的 42.23.0 版也一樣），還在 42.22.2 的玩家與伺服器請先更新遊戲。
 [list]
-[*] 之前貓和不認得的動物一樣只畫成腳印，篩選清單裡也沒有它、關不掉。
-[*] 和狗、狼一樣，要先開主 MOD 的動物圖標，而且只顯示附近已載入的貓。CD: Cats 本身需要 Companion Dogs 0.7.0 以上。
-[*] 沒啟用 CD: Cats 時不新增選項；Companion Dogs 自己的爪印標記照常顯示。
+[*] 狗、狼、貓、馬的物種篩選，Bandits 與 Project A-Life 的 NPC 換色，前哨站與空投標記都照舊，不必改設定。
+[*] 本包不存任何資料，升級不用搬檔。
 [/list]
 [/list]

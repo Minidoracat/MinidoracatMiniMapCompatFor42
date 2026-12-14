@@ -91,7 +91,7 @@ commit 後再關 issue；沒 ack 就關掉，隔天會再開一則。
 - 必要：`MinidoracatMiniMapFor42`（`mod.info` 以 `require=` 保證先載入）。
 - 選用：`CompanionDogs`、`CompanionCat`、`Horse`、`Bandits2`、`ProjectALifeNPCs`、`claimableoutposts_dynamic_hordes`、`RandomAirdropsHF`。
   各自未啟用時安靜 no-op，不新增對應選項、不產生錯誤。
-- 遊戲版本跟隨主 MOD（目前需 Build 42.21.0 以上）；單機與多人皆可用。
+- 遊戲版本需 Build 42.23.0 以上（與主 MOD 相同）；單機與多人皆可用。
   多人伺服器需啟用主 MOD、第三方 MOD與本相容包。
 - no-steam 本機伺服器的 `Mods=` 順序：
   `MinidoracatMiniMapFor42;CompanionDogs;CompanionCat;Horse;Bandits2;ProjectALifeNPCs;claimableoutposts_dynamic_hordes;RandomAirdropsHF;MinidoracatMiniMapCompatFor42`。
