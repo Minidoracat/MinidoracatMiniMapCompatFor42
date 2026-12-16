@@ -178,7 +178,7 @@
         }
       ],
       "recheck": "契約字串都在不代表每條路徑都在：全 MOD 搜 ALifeActor（排除 modData 欄位 ProjectALifeActor），分別確認單機建殼（ALifeShellAdapter createShell）、MP 客戶端收 animationSync 後補標（ALifeAnimationClient）、AIFence 追蹤與補標仍寫 \"true\"，ShellAdapter 清變數清單之後仍會寫回，屍體（ShellSimulation）與讀檔殘殼（LoadSafe）仍清掉；變數名改了或改用別的標記，本包的 NPC 標記會全部消失；新增高於 42.20 的版本目錄要改看那一份。",
-      "acked_time_updated": 1797012047,
+      "acked_time_updated": 1797268185,
       "acked_title": "Project A-Life [ALIFE NPCS]"
     },
     {
@@ -456,7 +456,7 @@
         }
       ],
       "recheck": "ClaimableOutposts_MapIcons.lua 的 CO_IsOutpostVisibleOnMap、CO_GetMapOutposts、CO_GetOutpostStateReadOnly、CO_IsOutpostDiscoveredOnMap、CO_IsInfestationPointActive 判斷有沒有改（本包 addOutposts 照它重寫）；Client 快取欄位、ModData 結構、state 欄位、感染點索引規則與 SatelliteOverridePolicy 是否還一樣。watch 檔沒變但 Client.lua／Server.lua 改了時，看伺服器 SyncState 送的清單、狀態、揭露旗標與客戶端接收是否照舊，以及 state.claimed 是否仍只代表已佔領（12-11 版起斷電只改 active／status／inactiveReason，不動 claimed，本包照樣畫綠色）。",
-      "acked_time_updated": 1796963467,
+      "acked_time_updated": 1797298315,
       "acked_title": "Dynamic Outposts"
     },
     {
