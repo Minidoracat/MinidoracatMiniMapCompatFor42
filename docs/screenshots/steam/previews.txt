@@ -1,0 +1,5 @@
+gif/horses.gif
+gif/dogs.gif
+gif/roam.gif
+gif/npc-colors.gif
+en/01-animals-en.jpg
