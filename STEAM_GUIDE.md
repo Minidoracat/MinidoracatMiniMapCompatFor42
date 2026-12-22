@@ -92,8 +92,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [/list]
 === 🧰 Random Airdrops HF
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url]（Mod ID：[b]RandomAirdropsHF[/b]）
+{{img:airdrop-zh.gif}}
+[i]空投一投下，落點就出現在小地圖上。圖中是單機；多人要 Random Airdrops HF 1.2.0 以上。[/i]
 [list]
-[*] [b]標出落點[/b]：無線電只報地名；飛機投下空投後，落點在小地圖與世界地圖畫成黃框空投圖示，旁邊寫「空投」。
+[*] [b]標出落點[/b]：無線電只報地名；飛機投下空投後，小地圖與世界地圖都會標出落點。
 [*] [b]單機[/b]：空投被移除後，標記跟著消失。讀檔前投下的空投，讀檔後不再畫；它預設讀檔時會清掉舊空投，通常沒差。
 [*] [b]多人[/b]：要 Random Airdrops HF 1.2.0 以上，而且只畫你在線時投下的；重新連線或伺服器重啟後，之前投下的不再畫。
 [*] [b]多人何時消失[/b]：照它的沙盒「Airdrop Removal Time」（預設 24 小時）估算，投下後第「設定值＋1」個遊戲內整點消失；「Disable Despawn」開著時一直畫。

@@ -92,8 +92,10 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 [/list]
 === 🧰 Random Airdrops HF
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url] (Mod ID: [b]RandomAirdropsHF[/b])
+{{img:airdrop-en.gif}}
+[i]The drop point shows up on the mini-map as soon as the airdrop is dropped. Filmed in singleplayer; multiplayer needs Random Airdrops HF 1.2.0 or later.[/i]
 [list]
-[*] [b]Marks the drop point[/b]: the radio only names the place; once the plane drops the airdrop, its drop point is drawn as a yellow-ringed airdrop icon labelled "Airdrop" on both the mini-map and the world map.
+[*] [b]Marks the drop point[/b]: the radio only names the place; once the plane drops the airdrop, both the mini-map and the world map mark its drop point.
 [*] [b]Singleplayer[/b]: when the airdrop is removed, the marker goes too. Airdrops dropped before you loaded a save are not drawn; by default the mod clears old airdrops on load anyway.
 [*] [b]Multiplayer[/b]: needs Random Airdrops HF 1.2.0 or later, and only drops made while you are online are drawn; after you reconnect or the server restarts, earlier ones are not.
 [*] [b]When markers go in multiplayer[/b]: estimated from the mod's sandbox option "Airdrop Removal Time" (24 hours by default), at the (setting + 1)th full in-game hour after the drop. While "Disable Despawn" is on, the marker stays.
