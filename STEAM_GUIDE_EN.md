@@ -93,7 +93,7 @@ https://steamcommunity.com/sharedfiles/filedetails/?id=3765182411
 === 🧰 Random Airdrops HF
 [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3789197845]Random Airdrops HF[/url] (Mod ID: [b]RandomAirdropsHF[/b])
 {{img:airdrop-en.gif}}
-[i]The drop point shows up on the mini-map as soon as the airdrop is dropped. Filmed in singleplayer; multiplayer needs Random Airdrops HF 1.2.0 or later.[/i]
+[i]Filmed in singleplayer: the plane drops the airdrop and the mini-map marks the spot.[/i]
 [list]
 [*] [b]Marks the drop point[/b]: the radio only names the place; once the plane drops the airdrop, both the mini-map and the world map mark its drop point.
 [*] [b]Singleplayer[/b]: when the airdrop is removed, the marker goes too. Airdrops dropped before you loaded a save are not drawn; by default the mod clears old airdrops on load anyway.
