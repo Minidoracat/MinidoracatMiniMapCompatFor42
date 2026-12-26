@@ -124,7 +124,7 @@
         }
       ],
       "recheck": "42.22 的 Bandit.Banditize（shared/Bandit.lua）是否仍 setVariable(\"Bandit\", true)、Bandit.Zombify 與死亡處理設回 false，BanditUpdate.lua 是否仍在 OnZombieUpdate 對有 brain 的殭屍呼叫 Banditize；新增高於 42.22 的版本目錄要改看那一份。",
-      "acked_time_updated": 1797955047,
+      "acked_time_updated": 1798228695,
       "acked_title": "[B42] Bandits NPC"
     },
     {
